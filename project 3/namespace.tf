@@ -7,4 +7,8 @@ resource "kubernetes_namespace_v1" "terraform_lab" {
       managed_by  = "terraform"
     }
   }
+
 }
+
+
+
