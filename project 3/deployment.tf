@@ -43,6 +43,34 @@ resource "kubernetes_deployment_v1" "nginx" {
               cpu    = "500m"
               memory = "256Mi"
             }
+
+          }
+          env_from {
+            config_map_ref {
+              name = kubernetes_config_map_v1.app_config.metadata[0].name
+            }
+          }
+
+          env {
+            name = "DB_USER"
+
+            value_from {
+              secret_key_ref {
+                name = kubernetes_secret_v1.db_credentials.metadata[0].name
+                key  = "DB_USER"
+              }
+            }
+          }
+
+          env {
+            name = "DB_PASSWORD"
+
+            value_from {
+              secret_key_ref {
+                name = kubernetes_secret_v1.db_credentials.metadata[0].name
+                key  = "DB_PASSWORD"
+              }
+            }
           }
         }
       }
